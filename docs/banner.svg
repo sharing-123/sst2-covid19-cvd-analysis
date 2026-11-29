@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">sST2 After COVID-19</title>
+  <desc id="description">Cardiovascular biomarker study after COVID-19. An isometric laboratory tray holds three illustrated specimen vials beside a cardiac tissue motif. The study includes 100 cases, 31 cardiovascular controls, and 31 healthy controls.</desc>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102e39"/><stop offset="1" stop-color="#183b43"/></linearGradient>
+    <linearGradient id="tray" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#53777b"/><stop offset="1" stop-color="#294e57"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#acc7c0" stop-opacity=".43"/><stop offset=".23" stop-color="#d1dfd2" stop-opacity=".12"/><stop offset=".76" stop-color="#91b7af" stop-opacity=".17"/><stop offset="1" stop-color="#d7e6d7" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="serum" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b77953"/><stop offset=".55" stop-color="#e0ad70"/><stop offset="1" stop-color="#ad754e"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#719f96"/><stop offset=".55" stop-color="#9ab9a9"/><stop offset="1" stop-color="#527e76"/></linearGradient>
+    <linearGradient id="tissue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfb99f"/><stop offset="1" stop-color="#a67663"/></linearGradient>
+    <filter id="floor-shadow" x="-40%" y="-150%" width="180%" height="400%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="object-shadow" x="-30%" y="-30%" width="180%" height="190%"><feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#061d25" flood-opacity=".38"/></filter>
+    <g id="vial">
+      <path d="M-24 0V96C-24 110 24 110 24 96V0Z" fill="url(#glass)" stroke="#b3ccc1" stroke-opacity=".65" stroke-width="1.2"/>
+      <path d="M-22 67V94C-22 106 22 106 22 94V67Z" fill="url(#serum)" fill-opacity=".93"/>
+      <ellipse cy="67" rx="22" ry="8" fill="#e5bb81"/>
+      <ellipse cy="96" rx="22" ry="8" fill="#d6a16c" fill-opacity=".38"/>
+      <path d="M-17 10V90" stroke="#e0e9db" stroke-opacity=".64" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M17 10V91" stroke="#e0e9db" stroke-opacity=".18" stroke-width="1"/>
+      <path d="M-26-12V3C-26 17 26 17 26 3V-12Z" fill="url(#cap)"/>
+      <ellipse cy="-12" rx="26" ry="10" fill="#aac5b2"/>
+      <ellipse cy="-13" rx="19" ry="6.5" fill="#8eafa0"/>
+      <g stroke="#38665f" stroke-opacity=".38" stroke-width="1"><path d="M-20-4V6M-12-1V10M-4 0V12M4 0V12M12-1V10M20-4V6"/></g>
+      <path d="M-17 26Q0 32 17 26V52Q0 59-17 52Z" fill="#e2e6d7"/>
+      <path d="M-10 36Q0 40 10 36M-10 43Q0 47 5 45" fill="none" stroke="#668276" stroke-width="1.5"/>
+      <circle cx="11" cy="47" r="2" fill="#b18060"/>
+    </g>
+    <style>
+      .display-title{font-family:Georgia,'Times New Roman',serif;fill:#f3f0e5}
+      .copy{font-family:'Segoe UI',Arial,sans-serif;fill:#c1d2cc}
+      .specimens{animation:assay 8s cubic-bezier(.45,0,.55,1) infinite}
+      .tissue-detail{animation:response 8s cubic-bezier(.45,0,.55,1) infinite}
+      @keyframes assay{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+      @keyframes response{0%,100%{opacity:.4}50%{opacity:.75}}
+      @media(prefers-reduced-motion:reduce){.specimens,.tissue-detail{animation:none}.tissue-detail{opacity:.55}}
+    </style>
+  </defs>
+  <rect width="1200" height="360" fill="url(#ink)"/>
+  <path d="M735 0H1200V360H735C770 265 772 141 735 0Z" fill="#21444a" opacity=".47"/>
+  <text class="display-title" x="54" y="115" font-size="88" letter-spacing="-3">sST2</text>
+  <text class="copy" x="57" y="160" font-size="31" font-weight="600" letter-spacing="-.6" fill="#e7d3bd">After COVID-19</text>
+  <text class="copy" x="57" y="202" font-size="20">Cardiovascular biomarker study</text>
+  <path d="M57 244H604" stroke="#537177" stroke-width="1"/>
+  <g class="copy" font-size="17">
+    <text x="57" y="280"><tspan font-size="25" font-weight="600" fill="#e0ba92">100</tspan><tspan dx="8">cases</tspan></text>
+    <text x="218" y="280"><tspan font-size="25" font-weight="600" fill="#e0ba92">31</tspan><tspan dx="8">CVD controls</tspan></text>
+    <text x="438" y="280"><tspan font-size="25" font-weight="600" fill="#e0ba92">31</tspan><tspan dx="8">healthy</tspan></text>
+  </g>
+  <ellipse cx="946" cy="310" rx="173" ry="16" fill="#041a22" opacity=".5" filter="url(#floor-shadow)"/>
+  <g filter="url(#object-shadow)">
+    <path d="M759 240 929 146 1110 240 941 334Z" fill="url(#tray)" stroke="#678b87" stroke-width="1"/>
+    <path d="M759 240 941 334V346L759 252Z" fill="#284b54"/>
+    <path d="M941 334 1110 240V252L941 346Z" fill="#1a3d48"/>
+    <path d="M784 239 930 158 1085 239 941 320Z" fill="none" stroke="#91aaa0" stroke-opacity=".35"/>
+    <ellipse cx="927" cy="205" rx="33" ry="14" fill="#173b43"/>
+    <ellipse cx="1013" cy="256" rx="33" ry="14" fill="#173b43"/>
+    <ellipse cx="849" cy="255" rx="33" ry="14" fill="#173b43"/>
+    <g class="specimens">
+      <use href="#vial" transform="translate(927 100)"/>
+      <use href="#vial" transform="translate(849 150)"/>
+      <use href="#vial" transform="translate(1013 151)"/>
+    </g>
+  </g>
+  <g transform="translate(1072 74)">
+    <path d="M-24 6C-44-6-65 5-66 28C-66 53-43 76-16 89C13 71 30 45 17 25C10 14-4 13-9 21C-4 5-13-2-24 6Z" fill="#16343d" opacity=".5" transform="translate(3 8)"/>
+    <path d="M-24 6C-44-6-65 5-66 28C-66 53-43 76-16 89C13 71 30 45 17 25C10 14-4 13-9 21C-4 5-13-2-24 6Z" fill="url(#tissue)"/>
+    <path d="M-26 16C-42 12-50 24-45 41C-41 53-30 66-18 74C-7 54-7 32-26 16Z" fill="#765d55" fill-opacity=".6"/>
+    <path d="M-4 29C-13 34-8 49-3 56C9 46 8 35-4 29Z" fill="#735b54" fill-opacity=".55"/>
+    <path d="M-27 7-33-7M-13 9-12-7M-43 11-51 0" fill="none" stroke="#c09c86" stroke-width="8" stroke-linecap="round"/>
+    <path class="tissue-detail" d="M-46 21C-33 24-22 37-23 61M-9 27C-11 40-10 52-17 71" fill="none" stroke="#f1d7b7" stroke-width="1.5" opacity=".55"/>
+    <path d="M-23 98V126" fill="none" stroke="#b28f77" stroke-width="1" stroke-dasharray="3 5" opacity=".6"/>
+  </g>
+</svg>

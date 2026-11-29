@@ -1,8 +1,8 @@
 {
-  "note": "Group-level summary statistics only, reconstructed from the manuscript's Supplementary Statistical Analysis. No patient-level or raw data.",
+  "note": "Reported supplementary group-level statistics. The study team identifies the underlying clinical dataset as original study data. Individual records remain under the study team's custody and data-access arrangements.",
   "ancova": {
     "groups": ["Case (CVD + COVID-19)", "Control 1 (CVD, no COVID-19)", "Control 2 (Healthy)"],
-    "adjusted_mean": [2769.3, 2651.6, 2493.5],
+    "covariate_controlled_mean": [2769.3, 2651.6, 2493.5],
     "ci_lower": [2705.9, 2569.2, 2380.2],
     "ci_upper": [2832.7, 2734.0, 2606.7],
     "f_stat": 16.72,

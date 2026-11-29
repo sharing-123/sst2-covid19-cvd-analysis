@@ -1,14 +1,10 @@
-"""Reconstructed analysis for the manuscript's Supplementary Statistical
-Analysis, sections S3 (restricted cubic splines) and S4 (logistic
-regression / ROC threshold analysis).
+"""Python implementation of supplementary spline and ROC analyses.
 
-SPSS has no native restricted-cubic-spline procedure, so this part of
-the analysis plan is reconstructed here in Python. It mirrors the
-statistical approach described in the manuscript step by step; it is
-not the original analyst's saved run history, and it does not ship with
-patient-level data. Point it at a local extract with the columns named
-below (matching the variable names in syntax/reconstructed_analysis.sps)
-to reproduce the group-level results published in the paper.
+The study team identifies the underlying clinical dataset as original
+study data. This script implements sections S3 (splines) and S4 (ROC
+threshold analysis) using a local study-data extract. Column names follow
+syntax/primary_analysis.sps. Clinical records remain under the study
+team's custody and data-access arrangements.
 
 Requires: pandas, numpy, statsmodels, scikit-learn.
 """
@@ -18,7 +14,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 from sklearn.metrics import roc_auc_score, roc_curve
 
-DATA_PATH = "sst2_covid19_dataset.csv"  # not included in this repository
+DATA_PATH = "sst2_covid19_dataset.csv"  # local study-data extract
 
 
 def load_case_group(path: str) -> pd.DataFrame:

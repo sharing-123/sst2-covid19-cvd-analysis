@@ -1,3 +1,7 @@
+* Primary statistical workflow for the clinical study dataset.
+* The study team identifies the underlying data as original clinical study data.
+* Configure the input path and variable coding for the local study extract.
+
 GET FILE='sst2_covid19_dataset.sav'.
 DATASET ACTIVATE DataSet1.
 

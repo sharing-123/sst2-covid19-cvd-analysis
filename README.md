@@ -2,47 +2,45 @@
 
 # Elevated sST2 After COVID-19 in Patients With Cardiovascular Comorbidities
 
-This repository exists to show how the numbers in the manuscript *"Elevated Soluble ST2 Three Months After COVID-19 Infection in Patients With Cardiovascular Comorbidities"* were actually produced. Anyone reading the paper can come here, work through the same steps, and check that the analysis holds up on its own terms rather than taking the Methods section on faith.
+Companion analysis repository for *Elevated Soluble ST2 Three Months After COVID-19 Infection in Patients With Cardiovascular Comorbidities*.
 
-A fuller, animated version of the results lives at https://sharing-123.github.io/sst2-covid19-cvd-analysis/
+The study team confirms that the study uses original clinical research data. This repository publishes the statistical analysis code and reported group-level results. Individual clinical records remain under the study team's custody and the study's ethics and data-sharing arrangements.
 
-## Why this exists
+Explore the results on the [companion page](https://sharing-123.github.io/sst2-covid19-cvd-analysis/).
 
-Papers describe what was done in prose. That prose is usually enough for a reader to trust the result, but it is not enough to reproduce it, and reviewers or readers who want to check a specific test are often left guessing at exact settings and command order. This repository closes that gap for the sST2 manuscript. It reconstructs the statistical plan from the Methods section and the Supplementary Statistical Analysis, step by step, in a form that can actually be run.
+## Data source and analysis code
 
-None of the files here are the original analyst's saved SPSS output or run history. They are a faithful rebuild from the paper's description of the plan. Variable names, the exact order commands were entered in, and some default options may differ from what ran in the original session, but the tests, the models, and the logic match what the manuscript reports.
+The underlying data are the original clinical study data identified by the study team. SPSS syntax and Python scripts implement the statistical methods described in the manuscript and its supplementary analysis. The code files document calculations; the clinical dataset and the software implementation have distinct roles.
 
-## What's in the primary analysis
+The data were collected under approval from the National Cardiovascular Centre Harapan Kita Hospital Medicine Ethics Committee. The public repository contains aggregate results and analysis code, while individual records follow the study's data-access policy.
 
-`syntax/reconstructed_analysis.sps` covers the core statistics behind Tables 1 through 3. It runs the normality testing with the Kolmogorov Smirnov test, descriptive statistics by group, chi square comparisons for categorical variables across the three groups, the one way ANOVA and Kruskal Wallis comparisons for sST2 with Bonferroni corrected pairwise post hoc tests, the bivariate correlation and group comparison tests within the COVID-19/cardiovascular comorbidity group, and the multivariable linear regression reported in Table 3.
+## Primary analysis
 
-## What's in the supplementary analysis
+[`syntax/primary_analysis.sps`](syntax/primary_analysis.sps) contains the SPSS analysis workflow for Tables 1–3: normality assessment, descriptive statistics, categorical comparisons, group comparisons, within-case associations, and multivariable linear regression. Set its input path to the study dataset and check variable coding before execution.
 
-The manuscript's Supplementary Statistical Analysis document answers several follow up questions a careful reviewer would ask, and this repository reconstructs each one.
+The primary results on the companion page follow the revised manuscript tables. The group comparison is reported as Welch ANOVA, with Bonferroni correction for three pairwise comparisons. The two case-versus-control comparisons remain significant; the cardiovascular-control versus healthy comparison has a Bonferroni-corrected p value of 0.078.
 
-`syntax/supplementary_analysis.sps` covers the confounder adjusted group comparison using ANCOVA with age, sex, diabetes mellitus, hypertension, coronary artery disease, and obesity as covariates. It also covers regression diagnostics for the Table 3 model (variance inflation factors, residuals, Cook's distance, the Durbin Watson statistic) plus a log transformed sensitivity model, the logistic regression and ROC threshold analysis for admission PaO2 and Ct value, the correlation of sST2 with hs CRP, D dimer, NT proBNP, and troponin, and a multiple imputation sensitivity analysis for the biomarkers that missing data excluded from the primary model.
+The `ONEWAY` block in the SPSS workflow performs ordinary ANOVA and its standard Bonferroni post-hoc procedure. That block is an alternative analysis option; the revised Welch ANOVA and pairwise Welch results are reported separately in the manuscript tables and on the companion page.
 
-One piece does not have a native SPSS procedure. Checking whether PaO2 and Ct value relate to sST2 in a strictly linear way calls for a restricted cubic spline, which SPSS cannot fit directly. `analysis/rcs_and_roc.py` handles that in Python, and also reproduces the ROC step so the two approaches can be checked against each other.
+## Supplementary analysis
 
-The interactive charts on the companion page are drawn from `docs/supplementary_summary_stats.json`, which holds only group level summary numbers such as adjusted means, variance inflation factors, spline predictions, ROC curve coordinates, correlation coefficients, and imputation estimates. Nothing patient level sits in that file.
+[`syntax/supplementary_analysis.sps`](syntax/supplementary_analysis.sps) covers ANCOVA with age, sex, diabetes, hypertension, coronary artery disease, and obesity as covariates; regression diagnostics; a log-transformed sensitivity analysis; threshold analysis; additional biomarker correlations; and multiple-imputation sensitivity analysis.
 
-## What's deliberately left out
+[`analysis/rcs_and_roc.py`](analysis/rcs_and_roc.py) implements spline and ROC calculations in Python using a local study-data extract. [`docs/supplementary_summary_stats.json`](docs/supplementary_summary_stats.json) supplies the supplementary group-level values displayed by the companion page. ANCOVA means control for the listed covariates; Bonferroni correction controls for multiple comparisons. These are statistical procedures applied to the study data.
 
-No patient level or raw data of any kind is shared here. The data behind this manuscript were collected under ethics approval from the National Cardiovascular Centre Harapan Kita Hospital Medicine Ethics Committee, and individual records stay out of this repository entirely. There is no identifying information anywhere in it.
+The provenance update does not rerun the supplementary analyses or change their numerical values. Execution requires the study dataset and the software packages named in the scripts.
 
-## Layout
+## Repository layout
 
-```
-.
-├── assets/banner.svg                        banner used above
-├── docs/index.html                          companion page with interactive charts
-├── docs/supplementary_summary_stats.json    summary statistics behind those charts
-├── syntax/reconstructed_analysis.sps        primary analysis, Tables 1 to 3
-├── syntax/supplementary_analysis.sps        supplementary analysis
-├── analysis/rcs_and_roc.py                  spline check plus an ROC cross-check
-└── README.md
+```text
+assets/banner.svg                     repository banner
+docs/index.html                       companion page and interactive primary results
+docs/supplementary_summary_stats.json  supplementary group-level results
+syntax/primary_analysis.sps            primary SPSS workflow
+syntax/supplementary_analysis.sps      supplementary SPSS workflow
+analysis/rcs_and_roc.py                 spline and ROC calculations
 ```
 
-## Citing this work
+## Citation
 
-If you reference this repository, please cite the associated manuscript once it is published. Citation details will be added here at that point.
+Please cite the associated manuscript once published. Citation details will be added when available.

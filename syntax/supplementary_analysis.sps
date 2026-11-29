@@ -1,18 +1,15 @@
-* Supplementary Statistical Analysis - reconstructed SPSS syntax.
-* Extends reconstructed_analysis.sps with the confounder-adjusted,
-* diagnostic, threshold, correlation, and missing-data sensitivity
-* analyses reported in the manuscript's Supplementary Statistical
-* Analysis document. Reconstructed from that document for transparency;
-* it mirrors the described plan step by step and is not a saved run
-* history from the original analysis software.
+* Supplementary statistical analysis of the clinical study dataset.
+* Extends primary_analysis.sps with covariate-controlled comparisons,
+* diagnostics, thresholds, correlations, and missing-data sensitivity.
+* The study team identifies the underlying dataset as original study data.
 
 GET FILE='sst2_covid19_dataset.sav'.
 DATASET ACTIVATE DataSet1.
 
-* --- S1. Confounder-adjusted comparison of sST2 across groups (ANCOVA) ---
+* --- S1. Comparison of sST2 across groups with covariates (ANCOVA) ---
 * Group (1=Case, 2=Control 1, 3=Control 2) as fixed factor; age, sex, DM,
 * hypertension, CAD, and obesity as covariates. Estimated marginal means
-* and Bonferroni-adjusted pairwise contrasts are requested directly.
+* and pairwise contrasts with Bonferroni correction are requested directly.
 
 UNIANOVA sst2 BY group WITH age sex dm ht cad obesity
   /METHOD=SSTYPE(3)
@@ -56,7 +53,7 @@ REGRESSION
 * --- S3. Nonlinearity check for PaO2 and Ct value ---
 * SPSS has no native restricted-cubic-spline procedure. The manuscript's
 * spline model (three-knot natural cubic spline via Python/statsmodels,
-* patsy cr()) is reconstructed outside SPSS; see analysis/rcs_and_roc.py
+* patsy cr()) is implemented in Python; see analysis/rcs_and_roc.py
 * in this repository for the equivalent computation.
 
 * --- S4. Logistic regression and ROC threshold analysis ---

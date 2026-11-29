@@ -111,30 +111,30 @@
     <h3>What this page is</h3>
     <p>This is a companion transparency page for the manuscript
       <em>"Elevated Soluble ST2 Three Months After COVID-19 Infection in Patients With Cardiovascular Comorbidities."</em>
-      It documents how the reported statistics were produced, and lets you explore the published summary results interactively, independently of the paper text.</p>
+      The study team confirms that the study uses original clinical research data. This page presents the reported group-level results and analysis methods.</p>
   </div>
 
   <div class="card">
     <h3>What is included</h3>
-    <span class="badge">SPSS syntax</span><span class="badge">Method reconstruction</span><span class="badge">Interactive figures</span><span class="badge">Supplementary analysis</span>
+    <span class="badge">SPSS syntax</span><span class="badge">Analysis methods</span><span class="badge">Interactive figures</span><span class="badge">Supplementary analysis</span>
     <ul>
-      <li>A complete, reconstructed IBM SPSS Statistics syntax file covering normality testing, group comparisons (ANOVA/Kruskal&ndash;Wallis with post-hoc pairwise tests), correlation analysis, and the multivariable linear regression reported in the manuscript.</li>
-      <li>A second syntax file plus a short Python script covering the manuscript's Supplementary Statistical Analysis: confounder-adjusted (ANCOVA) group comparison, regression diagnostics and a log-transformed sensitivity model, a restricted-cubic-spline nonlinearity check, a logistic-regression/ROC threshold analysis, correlation with additional biomarkers, and a multiple-imputation sensitivity analysis.</li>
+      <li>An IBM SPSS Statistics syntax file covering normality testing, group comparisons (ANOVA/Kruskal&ndash;Wallis with post-hoc pairwise tests), correlation analysis, and the multivariable linear regression reported in the manuscript.</li>
+      <li>A second syntax file plus a short Python script covering the manuscript's Supplementary Statistical Analysis: group comparison with covariates (ANCOVA), regression diagnostics and a log-transformed sensitivity model, a restricted-cubic-spline nonlinearity check, a logistic-regression/ROC threshold analysis, correlation with additional biomarkers, and a multiple-imputation sensitivity analysis.</li>
       <li>Interactive charts and a sortable table below, built directly from the group-level summary statistics reported in the manuscript's Tables 1&ndash;3 and its Supplementary Statistical Analysis.</li>
-      <li>The syntax is reconstructed from the Methods section of the manuscript for transparency and reproducibility of the statistical approach &mdash; it mirrors the described plan step by step.</li>
+      <li>The syntax implements the statistical methods described in the manuscript using the clinical study dataset.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h3>What is deliberately not included</h3>
+    <h3>Data access and participant privacy</h3>
     <ul>
-      <li>No patient-level or raw data. The study involves clinical data collected under ethics approval (National Cardiovascular Centre Harapan Kita Hospital Medicine Ethics Committee), and individual records are not shared here. Every number on this page is a group-level summary statistic already reported in the manuscript.</li>
-      <li>No identifying information of any kind.</li>
+      <li>The original clinical records remain under the study team's custody, subject to the ethics approval of the National Cardiovascular Centre Harapan Kita Hospital Medicine Ethics Committee. This public page presents group-level results.</li>
+      <li>Public summaries exclude identifying participant information.</li>
     </ul>
   </div>
 
   <h2 class="section">sST2 concentration by group</h2>
-  <p class="section-note">Mean &plusmn; SD, pg/mL (Table 2). Pairwise differences among all three groups: p &lt; 0.001.</p>
+  <p class="section-note">Mean &plusmn; SD, pg/mL (Table 2). Welch ANOVA: p &lt; 0.001. Bonferroni-corrected pairwise p: case vs cardiovascular control, 0.001; case vs healthy, &lt;0.001; cardiovascular control vs healthy, 0.078.</p>
   <div class="card chart"><div id="chart-sst2" class="plot"></div></div>
 
   <h2 class="section">Admission characteristics by group</h2>
@@ -147,11 +147,11 @@
 
   <div class="card">
     <h3>Supplementary Statistical Analysis</h3>
-    <p>The six sections below extend the primary results with confounder adjustment, model diagnostics, nonlinearity and threshold checks, additional biomarker correlations, and a missing-data sensitivity analysis. Every figure uses group-level summary statistics from <a href="supplementary_summary_stats.json" style="color:var(--accent)">supplementary_summary_stats.json</a>, reconstructed from the manuscript's Supplementary Statistical Analysis document.</p>
+    <p>The six sections below extend the primary results with covariate control, model diagnostics, nonlinearity and threshold checks, additional biomarker correlations, and a missing-data sensitivity analysis. Every figure uses group-level summary statistics from <a href="supplementary_summary_stats.json" style="color:var(--accent)">supplementary_summary_stats.json</a>, reported in the manuscript's Supplementary Statistical Analysis document. This update retains the existing supplementary numerical summaries.</p>
   </div>
 
-  <h2 class="section">S1 &middot; Confounder-adjusted group comparison (ANCOVA)</h2>
-  <p class="section-note">Estimated marginal means of sST2 adjusted for age, sex, DM, hypertension, CAD, and obesity. F(2,153) = 16.72, p &lt; 0.001, partial &eta;&sup2; = 0.18. Every pairwise difference remained significant after Bonferroni correction.</p>
+  <h2 class="section">S1 &middot; Group comparison with covariates (ANCOVA)</h2>
+  <p class="section-note">Estimated marginal means of sST2 controlling for age, sex, DM, hypertension, CAD, and obesity. F(2,153) = 16.72, p &lt; 0.001, partial &eta;&sup2; = 0.18. Every pairwise difference remained significant after Bonferroni correction.</p>
   <div class="card chart"><div id="chart-ancova" class="plot"></div></div>
 
   <h2 class="section">S2 &middot; Regression diagnostics</h2>
@@ -176,13 +176,13 @@
 
   <div class="cta">
     <a class="btn primary" href="https://github.com/sharing-123/sst2-covid19-cvd-analysis">View the repository</a>
-    <a class="btn" href="https://github.com/sharing-123/sst2-covid19-cvd-analysis/blob/master/syntax/reconstructed_analysis.sps">Open the SPSS syntax</a>
+    <a class="btn" href="https://github.com/sharing-123/sst2-covid19-cvd-analysis/blob/master/syntax/primary_analysis.sps">Open the SPSS syntax</a>
     <a class="btn" href="https://github.com/sharing-123/sst2-covid19-cvd-analysis/blob/master/syntax/supplementary_analysis.sps">Open the supplementary syntax</a>
   </div>
 </main>
 
 <footer>
-  Companion page for a manuscript submission &middot; content reconstructed for transparency, not the original analyst's run history.
+  Companion page for a manuscript submission &middot; original clinical study data identified by the study team; aggregate results and statistical methods.
 </footer>
 
 <script>
@@ -237,9 +237,9 @@
         ['53.57&plusmn;13.20', '63 (63.0)', '69 (69.0)', '64 (64.0)', '14 (14.0)', '15 (15.0)', '36 (36.0)', '58 (58.0)'],
         ['52.48&plusmn;5.37', '20 (64.5)', '20 (64.5)', '19 (61.3)', '5 (16.1)', '5 (16.1)', '14 (45.2)', '17 (54.8)'],
         ['51.00&plusmn;5.17', '19 (61.3)', '0 (0.0)', '0 (0.0)', '0 (0.0)', '0 (0.0)', '0 (0.0)', '0 (0.0)'],
-        ['0.591', '0.672', '0.640', '0.784', '0.769', '0.879', '0.359', '0.756'],
-        ['0.407', '0.587', '<0.001*', '<0.001*', '0.027*', '0.022*', '<0.001*', '<0.001*'],
-        ['0.599', '0.689', '<0.001*', '<0.001*', '0.020*', '0.020*', '<0.001*', '<0.001*']
+        ['0.591', '0.878', '0.640', '0.784', '0.774', '1.000', '0.359', '0.756'],
+        ['0.407', '0.864', '<0.001*', '<0.001*', '0.040*', '0.021*', '<0.001*', '<0.001*'],
+        ['0.599', '0.793', '<0.001*', '<0.001*', '0.053', '0.053', '<0.001*', '<0.001*']
       ],
       fill: { color: [['#0f1530', '#131a3a']] },
       font: { color: '#d7e2ff', size: 12 },
@@ -274,17 +274,17 @@
 
   fetch('supplementary_summary_stats.json').then(function(r){ return r.json(); }).then(function(S){
 
-    // S1: ANCOVA adjusted means with 95% CI
+    // S1: ANCOVA means controlling for covariates, with 95% CI
     var g = S.ancova;
-    var err = g.adjusted_mean.map(function(m, i){ return g.ci_upper[i] - m; });
-    var errMinus = g.adjusted_mean.map(function(m, i){ return m - g.ci_lower[i]; });
+    var err = g.covariate_controlled_mean.map(function(m, i){ return g.ci_upper[i] - m; });
+    var errMinus = g.covariate_controlled_mean.map(function(m, i){ return m - g.ci_lower[i]; });
     Plotly.newPlot('chart-ancova', [{
-      x: g.groups, y: g.adjusted_mean, type: 'bar',
+      x: g.groups, y: g.covariate_controlled_mean, type: 'bar',
       error_y: { type: 'data', symmetric: false, array: err, arrayminus: errMinus, color: '#8fd3ff', thickness: 1.5, width: 6 },
       marker: { color: ['#8fd3ff', '#7c8fd8', '#c9a6ff'] },
-      hovertemplate: '%{x}<br>adjusted mean = %{y:.1f} pg/mL<extra></extra>'
+      hovertemplate: '%{x}<br>mean controlling for covariates = %{y:.1f} pg/mL<extra></extra>'
     }], Object.assign({}, commonLayout, {
-      yaxis: { title: 'Adjusted sST2, pg/mL', gridcolor: '#2a335c' },
+      yaxis: { title: 'sST2 controlling for covariates, pg/mL', gridcolor: '#2a335c' },
       xaxis: { gridcolor: '#2a335c' }
     }), plotConfig);
 

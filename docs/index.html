@@ -272,7 +272,7 @@
     margin: { t: 30, r: 60, b: 50, l: 170 }
   }), plotConfig);
 
-  fetch('supplementary_summary_stats.json').then(function(r){ return r.json(); }).then(function(S){
+  fetch('supplementary_summary_stats.json?v=20261129').then(function(r){ return r.json(); }).then(function(S){
 
     // S1: ANCOVA means controlling for covariates, with 95% CI
     var g = S.ancova;
